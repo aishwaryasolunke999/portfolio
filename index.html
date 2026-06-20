@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aishwarya Solunke — Build Log</title>
+    <meta
+      name="description"
+      content="Aishwarya Solunke, aspiring frontend developer. A running log of things I've built."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --paper: #f1f1ef;
+        --white: #ffffff;
+        --ink: #15171a;
+        --muted: #6b7280;
+        --line: #d8d8d4;
+        --accent: #2b5bff;
+        --accent-soft: #ebefff;
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 72px 24px 64px;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        margin-bottom: 48px;
+      }
+
+      .role-tag {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        border-radius: 4px;
+        padding: 4px 9px;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: clamp(32px, 6vw, 44px);
+        line-height: 1.1;
+        margin: 0 0 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .bio {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 50ch;
+        margin: 0 0 22px;
+      }
+
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+      }
+
+      .contact-row a {
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+      .contact-row a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      /* ---------- Divider ---------- */
+      .hr {
+        height: 1px;
+        background: var(--line);
+        border: none;
+        margin: 0 0 40px;
+      }
+
+      /* ---------- Section heading ---------- */
+      .section-head {
+        margin-bottom: 22px;
+      }
+      .section-head h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 6px;
+      }
+      .section-head p {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* ---------- Log entry card ---------- */
+      .entry {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px 28px;
+        margin-bottom: 18px;
+      }
+
+      .entry-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+
+      .entry-id {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      .status {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #2e7d52;
+        background: #e8f5ec;
+        border: 1px solid #bfe3cc;
+        border-radius: 4px;
+        padding: 3px 8px;
+      }
+
+      .entry h3 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 10px;
+      }
+
+      .entry p {
+        font-size: 15px;
+        color: var(--ink);
+        margin: 0 0 10px;
+      }
+
+      .entry .personal-note {
+        font-size: 14px;
+        color: var(--muted);
+        font-style: italic;
+        border-left: 2px solid var(--line);
+        padding-left: 12px;
+        margin: 14px 0 18px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 3px 8px;
+      }
+
+      .entry-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 9px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        transition:
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+      .btn:hover {
+        text-decoration: none;
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .btn.primary {
+        background: var(--ink);
+        color: var(--white);
+        border-color: var(--ink);
+      }
+      .btn.primary:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--white);
+      }
+
+      /* ---------- Footer note ---------- */
+      .next-entry {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--muted);
+        border: 1px dashed var(--line);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        margin-top: 6px;
+      }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      @media (max-width: 520px) {
+        .wrap {
+          padding: 48px 18px 48px;
+        }
+        .entry {
+          padding: 20px 18px;
+        }
+        footer {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="role-tag">Aspiring Frontend Developer</span>
+        <h1>Aishwarya Solunke</h1>
+        <p class="bio">
+          I learn by shipping real, working tools — not tutorials left
+          half-finished. This page is a running log of what I've built and put
+          live.
+        </p>
+        <div class="contact-row">
+          <a href="mailto:aishwaryasolunke999@gmail.com"
+            >aishwaryasolunke999@gmail.com</a
+          >
+          <a
+            href="https://github.com/aishwaryasolunke999"
+            target="_blank"
+            rel="noopener noreferrer"
+            >github.com/aishwaryasolunke999</a
+          >
+        </div>
+      </header>
+
+      <hr class="hr" />
+
+      <section>
+        <div class="section-head">
+          <h2>Build Log</h2>
+          <p>Projects I've shipped, in order. Entry 001 below.</p>
+        </div>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-id">ENTRY 001</span>
+            <span class="status">Shipped</span>
+          </div>
+          <h3>Freelance Project Cost Estimator</h3>
+          <p>
+            A client-side tool that instantly estimates cost, timeline,
+            complexity, and recommended team size for a website or web app
+            project — pick a project type, page count, design tier, and add-on
+            features, and it calculates everything live, with a downloadable PDF
+            estimate.
+          </p>
+          <p class="personal-note">
+            Built this because I've seen freelancers and small teams redo the
+            same back-of-envelope math every time a client asks "roughly how
+            much would this cost?" — wanted something that gives a real number
+            in seconds instead.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">jsPDF</span>
+            <span class="tag">Vercel</span>
+          </div>
+          <div class="entry-links">
+            <!-- TODO: replace # with your real Vercel URL once deployed -->
+            <a
+              class="btn primary"
+              href="https://freelance-project-cost-estimator.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Live demo →</a
+            >
+            <a
+              class="btn"
+              href="https://github.com/aishwaryasolunke999/freelance-project-cost-estimator"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View code →</a
+            >
+          </div>
+        </article>
+
+        <p class="next-entry">// entry 002 — coming soon</p>
+      </section>
+
+      <footer>
+        <span>Aishwarya Solunke</span>
+        <span>Updated June 2026</span>
+      </footer>
+    </div>
+  </body>
+</html>
